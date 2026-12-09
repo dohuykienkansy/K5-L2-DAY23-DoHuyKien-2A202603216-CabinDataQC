@@ -46,7 +46,7 @@ Codex hỗ trợ đối chiếu và lập hồ sơ. **Chưa khẳng định ngư
 
 Để tuân thủ không đưa ảnh mặt/video vào AI:
 
-- DMS: đối chiếu CSV, tọa độ, biểu đồ EAR/MAR; xuất frame để người nộp mở local. Không chuyển ảnh mặt/video DMS vào AI.
+- DMS: đối chiếu CSV, tọa độ và biểu đồ EAR/MAR; ba ca I-009/I-013/I-024 được chốt thêm bằng OpenCV đọc video local và chỉ trả số đo raster. Không chuyển ảnh mặt/video DMS vào AI. Đây là đối chiếu tự động trên hình vẽ mô phỏng, không giả nhận người học đã tự xem video.
 - OMS: xem sơ đồ overlay **đã che vùng đầu** và đối chiếu COCO/pose thô, tập trung thân người, ghế, mask. Overlay đầy đủ lưu local/repo cho người nộp review.
 - Hồ sơ: đối chiếu trực tiếp bảng, khóa dòng/cột và phép nối; không cần ảnh cho metadata.
 
@@ -56,14 +56,13 @@ Chọn toàn bộ report cuối, gồm **12/12 OMS cao**, mọi DMS và hồ sơ
 
 | Kết quả | Dòng issue | Ý nghĩa |
 | --- | ---: | --- |
-| `loi_that` | 67 | Lỗi cấu trúc/mâu thuẫn dữ liệu hoặc thuộc tính, có thể cần sửa khác nguyên nhân máy gợi ý |
+| `loi_that` | 70 | Lỗi cấu trúc/mâu thuẫn dữ liệu hoặc thuộc tính, có thể cần sửa khác nguyên nhân máy gợi ý |
 | `hop_le` | 6 | 5 cờ ghế trẻ không đồng nghĩa thiếu trẻ; 1 cờ trật tự dọc khi head=up |
-| `can_xem_them` | 3 | I-009/I-013/I-024 cần người nộp xem mắt/chuyển động video |
 | Tổng | 76 | Đối chiếu từng dòng report |
 
-73 dòng kết luận tương ứng **72 cờ khác biệt** theo phần/đối tượng/vị trí/quy tắc, vượt tối thiểu 20. Tất cả **12 OMS cao** có kết luận và hành động. Không dùng 3 ca mở để đạt mức tối thiểu.
+76 dòng kết luận tương ứng **75 cờ khác biệt** theo phần/đối tượng/vị trí/quy tắc, vượt tối thiểu 20. Tất cả **12 OMS cao** có kết luận và hành động. Không còn ca can_xem_them trong issue list.
 
-Tỷ lệ vấn đề trong tập đã kết luận sau loại một dòng L/R trùng khóa: **66/(66+6) = 91,7%**. Đây là tỷ lệ phân loại trong phiên hỗ trợ bằng AI, **không phải precision kiểm tay độc lập của sinh viên hoặc precision có đáp án CAB-B01**; không tính 3 ca mở và không suy ra recall.
+Tỷ lệ vấn đề trong tập đã kết luận sau loại một dòng L/R trùng khóa: **69/(69+6) = 92,0%**. Đây là tỷ lệ phân loại trong phiên hỗ trợ bằng AI, **không phải precision kiểm tay độc lập của sinh viên hoặc precision có đáp án CAB-B01**; không suy ra recall.
 
 ### Cờ đúng nhưng có thể sửa khác chỗ
 
@@ -71,6 +70,18 @@ Tỷ lệ vấn đề trong tập đã kết luận sau loại một dòng L/R t
 - **I-073/I-074, ảnh38:** người nghiêng đầu, hông ở S3 nhưng seat S4. Sửa seat rồi nối mask đúng ghế, không vẽ thêm dây S4.
 - **I-056/I-057/I-058, ảnh15:** trẻ đã có nhãn ann107 nhưng ghi S5, child_seat S4. Sửa seat, không thêm person trùng.
 - **I-054/I-060/I-072/I-075:** ghế trẻ tương ứng trống hợp lệ, không thêm trẻ theo cờ máy.
+
+### Kết luận ba ca DMS sau đối chiếu video local
+
+Không sinh thêm ảnh hoặc file phụ. OpenCV đọc tuần tự video và trả số đo từ ROI đặt theo trung điểm hai khóe mắt/miệng; ảnh không chuyển vào AI. Chuyển grayscale, lấy pixel<100, chọn thành phần liên thông gần tâm ROI, rộng35–65 px, diện tích>=80 px, không chạm biên ROI; loại khung kính/nét ngoài. ROI mắt71×49 px, miệng85×77 px. So với frame trước/sau, không lấy độ cao landmark làm bằng chứng độc lập cho chính landmark.
+
+| Issue | Quan sát từ raster video | Kết luận và việc cần làm trên bản xử lý |
+| --- | --- | --- |
+| I-009, cab_1003/154–171 | 18/18 frame: cả hai nét mắt cao16–19 px, tương tự open trước/sau; landmark mắt trái ở frame160 cao chỉ1,6 px, EAR0,0445 | Lỗi điểm mí trái; sửa điểm14–21, giữ eye=open. Không thêm event nhắm mắt |
+| I-013, cab_1004/92–109 | 18/18 frame: hai nét mắt cao3–4 px, giống closed ở80/91; open ở20/120 cao18 px, half ở110 cao7 px | Lỗi nhãn: đổi eye=open→closed92–109; giữ điểm và event eyes_closed70–109. Cùng nguyên nhân với I-012 |
+| I-024, cab_1008/124–175 | Miệng từ nét3–4 px mở từ120, giữ mở rộng cao28–57/rộng55–56 px suốt52 frame rồi khép về3 px ở180; không phải chỉ một frame há miệng | Ngáp bị ghi closed/talk, thiếu event yawn. Lõi124–175=52 frame đủ ngưỡng; sửa nhãn và thêm event. Rà biên chuyển tiếp120–123/176–179 theo guideline khi tạo bản xử lý; giữ hai event phone |
+
+Giữ nguyên input lab và report do checker sinh; các hành động là yêu cầu rework của lô hiện trạng. Kết luận và số đo chi tiết nằm ngay trong issue list, không tạo thêm báo cáo phụ.
 
 ### Mẫu ngoài cờ
 
@@ -86,7 +97,7 @@ Bằng chứng issue: [`issue_list.csv`](../../ket-qua/issue_list.csv) và ảnh
 | Nhóm | Bằng chứng lỗi/ca thử | Đối chứng/giới hạn |
 | --- | --- | --- |
 | Danh tính | I-030 tọa độ không GPS, I-044 biển số, I-053 tên chữ thường | Đã thử GPS tắt và tọa độ ngoài miền hợp lệ: không cờ; regex không bao phủ mọi tên |
-| MAR/kịch bản | I-008/I-020 số event lệch kịch bản; I-024 MAR là ứng viên chưa chốt video | Đoạn mouth=closed bình thường không cờ; MAR cao không tự là ngáp; đã thử các biên độ dài |
+| MAR/kịch bản | I-008/I-020 số event lệch kịch bản; I-024 ngáp bị ghi closed/talk và thiếu event, đã chốt theo diễn biến raster video local | Đoạn mouth=closed bình thường không cờ; MAR cao không tự là ngáp; đã thử các biên độ dài |
 | OMS nâng cao | I-057/I-058 trẻ sai ghế, I-069 belt thiếu căn cứ, I-073 ghế theo hông, I-071 trẻ thiếu person | I-054/I-060/I-072/I-075 ghế trẻ trống; I-056 trẻ đã có nhãn sai seat, không thêm person |
 | Vị trí Bài 3 | I-001 nhảy môi ngoài, I-023 điểm ngoài hộp | I-017 head=up gây thứ tự dọc bất thường hợp lệ; lọc chuyển động thứ cấp từ lỗi L/R/ID/outside |
 
@@ -94,7 +105,7 @@ Không tự nhận +10: Coach quyết định theo chất lượng quy tắc, b�
 
 ## 3. Rủi ro đã biết
 
-- **I-009/I-013/I-024 chưa chốt video:** EAR một mắt thấp ở clip kính, hai mắt thấp nhưng nhãn open, MAR cao nhưng mouth không yawn. Hình học không tự quyết định sửa nhãn hay landmark.
+- Raster chỉ hỗ trợ xác nhận hình vẽ mô phỏng của bộ lab. Ngưỡng grayscale/độ cao thành phần nét không phải bộ nhận diện ngáp/nhắm mắt cho video người thật; không dùng các số đo này như quy tắc QC tổng quát trong checker.
 - Chưa có kiểm độc lập bởi người thứ hai. Người nộp cần xem lại ảnh/video và chịu trách nhiệm về hồ sơ nộp.
 - Checker có thể bỏ lọt box lỏng, thiếu hẳn person hoặc mask đè lên phần tay ngoài cổ tay 10/11.
 - EAR thiếu điểm/baseline không kiểm được; baseline riêng từng clip/mắt, không ngưỡng 0,2 chung.
@@ -116,7 +127,7 @@ Không tự nhận +10: Coach quyết định theo chất lượng quy tắc, b�
 | P0 | I-025/I-030/I-040/I-044/I-053: tên/GPS/biển số | Gỡ/giả danh hóa metadata và cập nhật tham chiếu |
 | P1 | I-026, I-050–I-052 | Tách người giữa train/test, đưa synth khỏi test, đánh giá lại sau sửa |
 | P1 | I-055/I-059/I-061–I-068/I-070/I-074/I-076 | Chỉnh thuộc tính/mask/pose đúng nguyên nhân, kiểm lại OMS cao |
-| P1 | I-002–I-023 và ba ca mở | Sửa event/landmark/nhãn, chốt video, chạy lại QC |
+| P1 | I-002–I-024 | Sửa event/landmark/nhãn theo kết luận, rà biên chuyển tiếp của I-024, chạy lại QC |
 | P2 | I-047–I-049 | Thu thêm 15 clip real cho 3 ô thiếu với đồng ý hợp lệ |
 
 Người rà/chốt: **Do Huy Kien**. Đánh giá lại sau khi khép P0, sửa P1, xử lý yêu cầu độ phủ; chạy checker trên bản xử lý, xác nhận OMS cao mới và kiểm mẫu ngoài cờ. Chưa khẳng định đã sửa input.

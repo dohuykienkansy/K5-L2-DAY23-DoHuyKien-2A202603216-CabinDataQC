@@ -16,4 +16,4 @@
 | Tổng hợp Ô 4 và quyết định lô | Do Huy Kien, có Codex hỗ trợ lập hồ sơ | `report/team/group_report.md`: Hold |
 | Soát hồ sơ nộp | Codex kiểm local; Do Huy Kien tự push/nộp | `ket-qua/report_CAB-B01.csv`, `ket-qua/issue_list.csv`, báo cáo cá nhân |
 
-Không giả lập thành viên hoặc lượt kiểm độc lập của con người. Các ca cần xem mắt/chuyển động video giữ `can_xem_them`, không tính vào tối thiểu 20 cờ đã kết luận. Ô 5 phải tự điền vào `local/tu_cham_2A202603216.csv` và nộp riêng LMS, không đưa lên fork public.
+Không giả lập thành viên hoặc lượt kiểm độc lập của con người. Ba ca DMS I-009/I-013/I-024 đã chốt bằng số đo raster video local; không gửi ảnh mặt/video vào AI. Ô 5 đã điền theo bằng chứng repo tại `local/tu_cham_2A202603216.csv`, nộp riêng LMS, không đưa lên fork public.
