@@ -6,7 +6,6 @@ Người chịu trách nhiệm: **Do Huy Kien — 2A202603216 — L2**. Ngày l�
 
 ```powershell
 python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv
-python src/kiem_ho_so.py
 ```
 
 | Phần | Số mục quét | Số cờ | Cờ mức cao |
@@ -18,7 +17,7 @@ python src/kiem_ho_so.py
 
 76 là số dòng cờ, không phải số lỗi độc lập. I-006/I-007 cùng clip/đoạn/quy tắc nhưng khác nhóm mắt/lông mày; chỉ tính một khóa khi kiểm số cờ khác biệt. Cờ event đảo/thiếu, seat sai/thiếu mask và các file dùng chung phiếu có thể chung nguyên nhân.
 
-Đã triển khai 7 TODO và 4 nhóm nâng cao, bỏ lời gọi checker thiếu phiếu ngây thơ. Không sửa input. SHA-256 của 93 tệp dữ liệu: [`hash_du_lieu.json`](../../ket-qua/hash_du_lieu.json).
+Đã triển khai 7 TODO và 4 nhóm nâng cao, bỏ lời gọi checker thiếu phiếu ngây thơ. Không sửa input. Đã đối chiếu SHA-256 của 93 tệp đầu vào khi rà hồ sơ; không nộp thêm tệp hash.
 
 ### Ma trận real: mục tiêu 10 clip mỗi ô
 
@@ -39,7 +38,7 @@ I-047/I-049/I-048 thiếu lần lượt 3/10/2 clip real, tổng 15 theo mục t
 | Starter | 26,7% | 30,8% (8/26) | 0/40 |
 | Hoàn thiện | **86,7%** | **100% (26/26)** | **40/40** |
 
-Bản hoàn thiện có 51 cờ, bắt 31 lỗi riêng biệt trên hai phạm vi, 11 cờ trùng và 9 cờ không khớp lỗi. Nâng cao: precision 50%, recall 100% (5/5); không suy ra điểm cộng chính thức từ tỷ lệ này. Log: [`diem_luyen.txt`](../../ket-qua/diem_luyen.txt). Không có đáp án CAB-B01 nên không công bố recall/điểm script CAB-B01.
+Bản hoàn thiện có 51 cờ, bắt 31 lỗi riêng biệt trên hai phạm vi, 11 cờ trùng và 9 cờ không khớp lỗi. Nâng cao: precision 50%, recall 100% (5/5); không suy ra điểm cộng chính thức từ tỷ lệ này. Kết quả trên đã được chạy lại khi rà bộ hồ sơ nộp. Không có đáp án CAB-B01 nên không công bố recall/điểm script CAB-B01.
 
 ## 2. Đã đối chiếu gì và ai thực hiện
 
@@ -53,7 +52,7 @@ Codex hỗ trợ đối chiếu và lập hồ sơ. **Chưa khẳng định ngư
 
 ### Chọn và kết luận cờ
 
-Chọn toàn bộ report cuối, gồm **12/12 OMS cao**, mọi DMS và hồ sơ. Đã xuất **54 PNG**: 26 overlay OMS, 8 biểu đồ, 20 frame DMS; có cả bằng chứng ngoài cờ.
+Chọn toàn bộ report cuối, gồm **12/12 OMS cao**, mọi DMS và hồ sơ. Đã xuất **48 PNG bằng chứng**: 26 overlay OMS, 2 biểu đồ, 20 frame DMS; có cả bằng chứng ngoài cờ.
 
 | Kết quả | Dòng issue | Ý nghĩa |
 | --- | ---: | --- |
@@ -80,7 +79,18 @@ Tỷ lệ vấn đề trong tập đã kết luận sau loại một dòng L/R t
 3. Chọn có chủ đích ba frame không thuộc đoạn cờ: **cab_1001/20, cab_1002/300, cab_1008/280**. Đối chiếu nhãn/điểm với quy tắc cấu trúc: **0/3 frame** có mâu thuẫn mới; chưa gọi đây là kiểm thị giác video.
 4. Không gộp ảnh/frame thành một ước lượng thống kê vì khác đơn vị và cách chọn. Mẫu không phát hiện lỗi không chứng minh lô không còn lỗi.
 
-Bằng chứng/phạm vi: [`ket-qua/README.md`](../../ket-qua/README.md), [`issue_list.csv`](../../ket-qua/issue_list.csv).
+Bằng chứng issue: [`issue_list.csv`](../../ket-qua/issue_list.csv) và ảnh đính kèm trong `ket-qua/issue/`. Mẫu ngoài cờ dùng `oms_01.png`, `oms_04.png`, `oms_13.png`, `oms_14.png`, `oms_22.png`, `oms_24.png`, `oms_32.png`, `oms_40.png` và `cab_1001_f20.png`, `cab_1002_f300.png`, `cab_1008_f280.png` trong cùng thư mục.
+
+### Đối chứng cho quy tắc nâng cao
+
+| Nhóm | Bằng chứng lỗi/ca thử | Đối chứng/giới hạn |
+| --- | --- | --- |
+| Danh tính | I-030 tọa độ không GPS, I-044 biển số, I-053 tên chữ thường | Đã thử GPS tắt và tọa độ ngoài miền hợp lệ: không cờ; regex không bao phủ mọi tên |
+| MAR/kịch bản | I-008/I-020 số event lệch kịch bản; I-024 MAR là ứng viên chưa chốt video | Đoạn mouth=closed bình thường không cờ; MAR cao không tự là ngáp; đã thử các biên độ dài |
+| OMS nâng cao | I-057/I-058 trẻ sai ghế, I-069 belt thiếu căn cứ, I-073 ghế theo hông, I-071 trẻ thiếu person | I-054/I-060/I-072/I-075 ghế trẻ trống; I-056 trẻ đã có nhãn sai seat, không thêm person |
+| Vị trí Bài 3 | I-001 nhảy môi ngoài, I-023 điểm ngoài hộp | I-017 head=up gây thứ tự dọc bất thường hợp lệ; lọc chuyển động thứ cấp từ lỗi L/R/ID/outside |
+
+Không tự nhận +10: Coach quyết định theo chất lượng quy tắc, bằng chứng và đối chứng; log nâng cao luyện precision 50%, recall 100%.
 
 ## 3. Rủi ro đã biết
 

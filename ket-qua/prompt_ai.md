@@ -1,6 +1,6 @@
 # Quy tắc nhờ AI — kiểm phiếu TODO-1
 
-Ngày 09/12/2026. Chủ bài: Do Huy Kien / 2A202603216. Trợ lý: Codex trong phiên hoàn thiện Day23. Đặc tả dưới đây được áp dụng từ mục 17 của implementation guide trong lượt triển khai này; không giả lập cuộc hội thoại hay một lần kiểm độc lập khác.
+Ngày 09/12/2026. Chủ bài: Do Huy Kien / 2A202603216. Trợ lý: Codex trong phiên hoàn thiện Day23. Đặc tả bốn phần dưới đây được dùng trong lượt triển khai; không giả lập cuộc hội thoại hay một lần kiểm độc lập khác.
 
 ## 1. Dữ liệu vào
 
@@ -26,7 +26,7 @@ Chỉ thư viện chuẩn, helper dưới 15 dòng, không đọc ảnh/video, k
 
 ## Code và kết quả thử thực tế
 
-Helper [`src/quy_tac_phieu.py`](../src/quy_tac_phieu.py) có **14 dòng**. Wrapper trong [`src/kiem_cabin.py`](../src/kiem_cabin.py). Fixture độc lập trong `phieu_cases()` của [`tests/test_rules.py`](../tests/test_rules.py).
+Helper [`src/quy_tac_phieu.py`](../src/quy_tac_phieu.py) có **14 dòng**. Wrapper trong [`src/kiem_cabin.py`](../src/kiem_cabin.py). Mỗi ca dùng fixture độc lập: manifest chuẩn có file=fixture.mp4, source=real, person_id=P001, consent_id=C001; phiếu C001 của P001 có sáu tick bằng chuỗi 1, nguoi_tick=nguoi_tham_gia, trang_thai=hieu_luc. Bảng dưới nêu thay đổi so với fixture chuẩn; D2 dùng phiếu C002 của P002 với các trường hợp lệ tương tự.
 
 | Ca | Dữ liệu | Expected | Actual | Cờ |
 | --- | --- | --- | --- | ---: |
@@ -41,12 +41,8 @@ Helper [`src/quy_tac_phieu.py`](../src/quy_tac_phieu.py) có **14 dòng**. Wrapp
 | D4 | real hợp lệ, thêm metadata | None | None | 0 |
 | D5 | synth, mã không tồn tại | None | None | 0 |
 
-**Đã chạy: 5/5 ca sai ra 5 cờ; 5/5 ca đúng ra 0 cờ.** Từng input/expected/actual lưu trong [`thu_ai.csv`](thu_ai.csv). Không chỉ ghi kỳ vọng hoặc tổng giả định.
+**Đã chạy: 5/5 ca sai ra 5 cờ; 5/5 ca đúng ra 0 cờ.** Bảng trên là kết quả thực tế. Mỗi ca gọi trực tiếp `kiem_phieu(r, phieu)` và so sánh với Expected; None được tính 0 cờ, mã lỗi được tính 1 cờ. Không chạy các checker khác lên fixture kiểm phiếu.
 
-```powershell
-python -m unittest discover -s tests -p test_rules.py -v
-```
-
-Các chỗ đã tự động rà/sửa trong phiên: so chuỗi `'1'` thay bool(string), chỉ kiểm real thay so chuỗi synthetic không có trong CSV, bỏ lời gọi checker thiếu phiếu cũ, xử lý lookup không tồn tại trước khi truy cập và thử riêng từng ô tick/người tick. Log toàn bộ test: [`kiem_thu.txt`](kiem_thu.txt).
+Các chỗ đã tự động rà/sửa trong phiên: so chuỗi `'1'` thay bool(string), chỉ kiểm real thay so chuỗi synthetic không có trong CSV, bỏ lời gọi checker thiếu phiếu cũ, xử lý lookup không tồn tại trước khi truy cập và thử riêng từng ô tick/người tick.
 
 Giới hạn: không xác minh chữ ký/ý chí người thật. Nếu phiếu đồng thời sai người và thiếu tick, mã ưu tiên là sai người; wrapper vẫn ghi các trường gốc. Các ghi nhận kiểm code/test ở đây do Codex thực hiện, không giả nhận người học đã tự chạy từng lệnh trước phiên review.
