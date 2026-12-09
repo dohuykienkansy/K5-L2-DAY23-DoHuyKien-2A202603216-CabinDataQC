@@ -1,0 +1,48 @@
+{
+  "tong_co": 76,
+  "theo_phan": {
+    "dms": 24,
+    "hoso": 29,
+    "oms": 23
+  },
+  "theo_muc": {
+    "thap": 9,
+    "cao": 56,
+    "tb": 11
+  },
+  "oms_cao": 12,
+  "quyet_dinh": {
+    "loi_that": 67,
+    "can_xem_them": 3,
+    "hop_le": 6
+  },
+  "ma_tran": {
+    "kinh|ngay": 24,
+    "kinh|dem_ir": 13,
+    "kinh|nang_gat": 14,
+    "kinh|nang_xien": 10,
+    "kinh|ham": 12,
+    "khau_trang|ngay": 15,
+    "khau_trang|dem_ir": 7,
+    "khau_trang|nang_gat": 0,
+    "khau_trang|nang_xien": 13,
+    "khau_trang|ham": 8,
+    "khong|ngay": 65,
+    "khong|dem_ir": 48,
+    "khong|nang_gat": 22,
+    "khong|nang_xien": 25,
+    "khong|ham": 24
+  },
+  "anh_ngoai_co": [
+    1,
+    4,
+    13,
+    14,
+    22,
+    24,
+    32,
+    40
+  ],
+  "input_files": 93,
+  "anh_bang_chung": 54
+}

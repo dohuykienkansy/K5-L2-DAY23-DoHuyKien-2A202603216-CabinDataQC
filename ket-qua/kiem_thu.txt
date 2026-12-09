@@ -1,0 +1,46 @@
+test_csv_bom_and_invalid_position (test_qc.GradingTest.test_csv_bom_and_invalid_position) ... ok
+test_duplicate_and_clip_warning_do_not_increase_recall (test_qc.GradingTest.test_duplicate_and_clip_warning_do_not_increase_recall) ... ok
+test_optional_false_positive_does_not_lower_required_precision (test_qc.GradingTest.test_optional_false_positive_does_not_lower_required_precision) ... ok
+test_overlapping_location_does_not_match_other_type (test_qc.GradingTest.test_overlapping_location_does_not_match_other_type) ... ok
+test_report_comparison_ignores_order_and_preserves_counts_and_evidence (test_qc.GradingTest.test_report_comparison_ignores_order_and_preserves_counts_and_evidence) ... ok
+test_thresholds_are_closed_at_lower_bound (test_qc.GradingTest.test_thresholds_are_closed_at_lower_bound) ... ok
+test_ffmpeg_no_output_is_an_error (test_qc.StudentToolsTest.test_ffmpeg_no_output_is_an_error) ... ok
+test_missing_age_can_be_reported_alongside_duplicate_seat (test_qc.StudentToolsTest.test_missing_age_can_be_reported_alongside_duplicate_seat) ... ok
+test_ai_five_bad_five_good (test_rules.RuleTests.test_ai_five_bad_five_good) ... ok
+test_all_six_ticks_and_voluntary_choice (test_rules.RuleTests.test_all_six_ticks_and_voluntary_choice) ... ok
+test_bonus_belt_does_not_infer_occlusion_from_absent_pose (test_rules.RuleTests.test_bonus_belt_does_not_infer_occlusion_from_absent_pose) ... ok
+test_bonus_empty_child_seat_is_question_low_severity (test_rules.RuleTests.test_bonus_empty_child_seat_is_question_low_severity) ... ok
+test_bonus_identity_lowercase_and_coordinate_ranges (test_rules.RuleTests.test_bonus_identity_lowercase_and_coordinate_ranges) ... ok
+test_ear_four_five_and_per_clip_baseline (test_rules.RuleTests.test_ear_four_five_and_per_clip_baseline) ... ok
+test_ear_missing_baseline_does_not_crash (test_rules.RuleTests.test_ear_missing_baseline_does_not_crash) ... ok
+test_event_coverage_exact_half (test_rules.RuleTests.test_event_coverage_exact_half) ... ok
+test_event_minimum_inclusive (test_rules.RuleTests.test_event_minimum_inclusive) ... ok
+test_event_yawn_exact_half_is_valid (test_rules.RuleTests.test_event_yawn_exact_half_is_valid) ... ok
+test_identity_actual_coordinates_and_plate (test_rules.RuleTests.test_identity_actual_coordinates_and_plate) ... ok
+test_identity_gps_disabled_is_valid (test_rules.RuleTests.test_identity_gps_disabled_is_valid) ... ok
+test_invalid_frame_value_is_grouped (test_rules.RuleTests.test_invalid_frame_value_is_grouped) ... ok
+test_landmark_duplicate_and_conflicting_visibility (test_rules.RuleTests.test_landmark_duplicate_and_conflicting_visibility) ... ok
+test_landmark_frame_with_no_points (test_rules.RuleTests.test_landmark_frame_with_no_points) ... ok
+test_landmark_same_id_in_distinct_groups_is_not_duplicate (test_rules.RuleTests.test_landmark_same_id_in_distinct_groups_is_not_duplicate) ... ok
+test_mask_exact_30_percent_not_flagged (test_rules.RuleTests.test_mask_exact_30_percent_not_flagged) ... ok
+test_mask_missing_diagonal_and_other_seat (test_rules.RuleTests.test_mask_missing_diagonal_and_other_seat) ... ok
+test_mask_multi_polygon_union (test_rules.RuleTests.test_mask_multi_polygon_union) ... ok
+test_mask_overlap_uses_smaller_area (test_rules.RuleTests.test_mask_overlap_uses_smaller_area) ... ok
+test_mask_wrists_in_polygon_not_bbox_and_occluded (test_rules.RuleTests.test_mask_wrists_in_polygon_not_bbox_and_occluded) ... ok
+test_matrix_zero_cell_and_synthetic_does_not_count (test_rules.RuleTests.test_matrix_zero_cell_and_synthetic_does_not_count) ... ok
+test_missing_event_15_vs_16 (test_rules.RuleTests.test_missing_event_15_vs_16) ... ok
+test_missing_event_does_not_join_frame_gaps (test_rules.RuleTests.test_missing_event_does_not_join_frame_gaps) ... ok
+test_overlapping_nested_events_and_different_types (test_rules.RuleTests.test_overlapping_nested_events_and_different_types) ... ok
+test_pose_crossed_wrists_are_valid (test_rules.RuleTests.test_pose_crossed_wrists_are_valid) ... ok
+test_pose_inverted_hips_and_visibility_conflict (test_rules.RuleTests.test_pose_inverted_hips_and_visibility_conflict) ... ok
+test_pose_missing_person_not_in_pose_table (test_rules.RuleTests.test_pose_missing_person_not_in_pose_table) ... ok
+test_pose_scope_five_six_and_correct (test_rules.RuleTests.test_pose_scope_five_six_and_correct) ... ok
+test_pose_scope_without_head_not_flagged (test_rules.RuleTests.test_pose_scope_without_head_not_flagged) ... ok
+test_split_leakage_and_synthetic (test_rules.RuleTests.test_split_leakage_and_synthetic) ... ok
+test_unknown_person_age_and_child_review_not_automatic_errors (test_rules.RuleTests.test_unknown_person_age_and_child_review_not_automatic_errors) ... ok
+test_visible_and_zero_string (test_rules.RuleTests.test_visible_and_zero_string) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.334s
+
+OK

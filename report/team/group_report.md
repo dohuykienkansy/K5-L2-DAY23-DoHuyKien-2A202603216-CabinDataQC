@@ -1,24 +1,114 @@
-# Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
+# Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động CAB-B01
 
-Người lập: ……   Ngày: ……   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
+Người chịu trách nhiệm: **Do Huy Kien — 2A202603216 — L2**. Ngày lập: **09/12/2026, GMT+7**. Cá nhân, có Codex hỗ trợ triển khai và đối chiếu. Quy ước: Day21-DMS, Day22-OMS, docstring Day23 và `docs/ma-quy-tac.md`; không tự đặt số điều khoản của guideline lớp chưa có trong repo.
 
 ## 1. Máy quét gì
+
+```powershell
+python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv
+python src/kiem_ho_so.py
+```
+
 | Phần | Số mục quét | Số cờ | Cờ mức cao |
-|---|---|---|---|
-| Hồ sơ (manifest, phiếu, chia tập, ma trận) | … dòng | … | … |
-| DMS (frame, sự kiện, Bài 3) | … clip / … frame | … | … |
-| OMS (Bài 1, 2, 4) | … ảnh / … nhãn | … | … |
+| --- | --- | ---: | ---: |
+| Hồ sơ | 354 dòng manifest: 300 real, 54 synth; nối người, phiếu, chia tập, kịch bản, mục tiêu | 29 | 26 |
+| DMS | 8 clip, 2.880 frame, 11 dòng event, 143.695 dòng landmark | 24 | 18 |
+| OMS | 40 ảnh, 264 annotation: 97 person, 150 seatbelt, 10 child_seat, 7 item; 1.632 dòng pose | 23 | 12 |
+| Tổng | Các phần có đơn vị khác nhau, không cộng số mục thành một kích thước mẫu | **76** | **56** |
 
-## 2. Người xem gì
-- Đã mở ảnh/video: … cờ (cách chọn: tất cả cờ OMS mức cao + mẫu các phần còn lại; tổng ít nhất 20 cờ).
-- Trong số đã mở: … lỗi thật, … hợp lệ  ->  precision ước lượng = … %.
-- Mẫu kiểm tay ngoài cờ (ảnh/clip KHÔNG bị cờ): … mục, thấy … lỗi -> ước lượng lỗi lọt ≈ …
+76 là số dòng cờ, không phải số lỗi độc lập. I-006/I-007 cùng clip/đoạn/quy tắc nhưng khác nhóm mắt/lông mày; chỉ tính một khóa khi kiểm số cờ khác biệt. Cờ event đảo/thiếu, seat sai/thiếu mask và các file dùng chung phiếu có thể chung nguyên nhân.
 
-## 3. Rủi ro đã biết (nói thật phần còn lọt)
-- Loại lỗi script không thấy được: … (ví dụ: box lỏng, nhãn thiếu hẳn, …)
-- Quy tắc còn báo nhầm nhiều: … (vì sao, định sửa thế nào)
+Đã triển khai 7 TODO và 4 nhóm nâng cao, bỏ lời gọi checker thiếu phiếu ngây thơ. Không sửa input. SHA-256 của 93 tệp dữ liệu: [`hash_du_lieu.json`](../../ket-qua/hash_du_lieu.json).
 
-## 4. Quyết định lô: Release / Hold / Rework
-- Quyết định: ……
-- Lý do (dẫn mã issue): ……
-- Việc phải xong trước khi gửi khách: ……
+### Ma trận real: mục tiêu 10 clip mỗi ô
+
+Đếm mọi dòng manifest real, kể cả metadata không có video vật lý; phụ kiện nối theo person_id.
+
+| Phụ kiện | ngay | dem_ir | nang_gat | nang_xien | ham |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| kinh | 24 | 13 | 14 | 10 | 12 |
+| khau_trang | 15 | **7** | **0** | 13 | **8** |
+| khong | 65 | 48 | 22 | 25 | 24 |
+
+I-047/I-049/I-048 thiếu lần lượt 3/10/2 clip real, tổng 15 theo mục tiêu ô. Không dùng synth để bù real.
+
+### Kết quả luyện, tách khỏi lô chấm
+
+| CAB-L01 | Precision bắt buộc | Recall bắt buộc | Điểm script |
+| --- | ---: | ---: | ---: |
+| Starter | 26,7% | 30,8% (8/26) | 0/40 |
+| Hoàn thiện | **86,7%** | **100% (26/26)** | **40/40** |
+
+Bản hoàn thiện có 51 cờ, bắt 31 lỗi riêng biệt trên hai phạm vi, 11 cờ trùng và 9 cờ không khớp lỗi. Nâng cao: precision 50%, recall 100% (5/5); không suy ra điểm cộng chính thức từ tỷ lệ này. Log: [`diem_luyen.txt`](../../ket-qua/diem_luyen.txt). Không có đáp án CAB-B01 nên không công bố recall/điểm script CAB-B01.
+
+## 2. Đã đối chiếu gì và ai thực hiện
+
+Codex hỗ trợ đối chiếu và lập hồ sơ. **Chưa khẳng định người học đã tự mở/xem toàn bộ ảnh hoặc video.** Chủ repo review trước khi push; chưa có sinh viên thứ hai kiểm độc lập.
+
+Để tuân thủ không đưa ảnh mặt/video vào AI:
+
+- DMS: đối chiếu CSV, tọa độ, biểu đồ EAR/MAR; xuất frame để người nộp mở local. Không chuyển ảnh mặt/video DMS vào AI.
+- OMS: xem sơ đồ overlay **đã che vùng đầu** và đối chiếu COCO/pose thô, tập trung thân người, ghế, mask. Overlay đầy đủ lưu local/repo cho người nộp review.
+- Hồ sơ: đối chiếu trực tiếp bảng, khóa dòng/cột và phép nối; không cần ảnh cho metadata.
+
+### Chọn và kết luận cờ
+
+Chọn toàn bộ report cuối, gồm **12/12 OMS cao**, mọi DMS và hồ sơ. Đã xuất **54 PNG**: 26 overlay OMS, 8 biểu đồ, 20 frame DMS; có cả bằng chứng ngoài cờ.
+
+| Kết quả | Dòng issue | Ý nghĩa |
+| --- | ---: | --- |
+| `loi_that` | 67 | Lỗi cấu trúc/mâu thuẫn dữ liệu hoặc thuộc tính, có thể cần sửa khác nguyên nhân máy gợi ý |
+| `hop_le` | 6 | 5 cờ ghế trẻ không đồng nghĩa thiếu trẻ; 1 cờ trật tự dọc khi head=up |
+| `can_xem_them` | 3 | I-009/I-013/I-024 cần người nộp xem mắt/chuyển động video |
+| Tổng | 76 | Đối chiếu từng dòng report |
+
+73 dòng kết luận tương ứng **72 cờ khác biệt** theo phần/đối tượng/vị trí/quy tắc, vượt tối thiểu 20. Tất cả **12 OMS cao** có kết luận và hành động. Không dùng 3 ca mở để đạt mức tối thiểu.
+
+Tỷ lệ vấn đề trong tập đã kết luận sau loại một dòng L/R trùng khóa: **66/(66+6) = 91,7%**. Đây là tỷ lệ phân loại trong phiên hỗ trợ bằng AI, **không phải precision kiểm tay độc lập của sinh viên hoặc precision có đáp án CAB-B01**; không tính 3 ca mở và không suy ra recall.
+
+### Cờ đúng nhưng có thể sửa khác chỗ
+
+- **I-069/I-070, ảnh33:** fastened nhưng thiếu diagonal S5, vai Occluded và ngực bị che: ưu tiên chốt belt unknown, không tự vẽ dây qua chỗ che.
+- **I-073/I-074, ảnh38:** người nghiêng đầu, hông ở S3 nhưng seat S4. Sửa seat rồi nối mask đúng ghế, không vẽ thêm dây S4.
+- **I-056/I-057/I-058, ảnh15:** trẻ đã có nhãn ann107 nhưng ghi S5, child_seat S4. Sửa seat, không thêm person trùng.
+- **I-054/I-060/I-072/I-075:** ghế trẻ tương ứng trống hợp lệ, không thêm trẻ theo cờ máy.
+
+### Mẫu ngoài cờ
+
+1. Loại mọi ảnh có bất kỳ cờ OMS nào khỏi 40 image ID. Chọn 8 ảnh bằng `random.Random(23).sample(sorted(available), 8)`: **1, 4, 13, 14, 22, 24, 32, 40**.
+2. Rà overlay thân người đã che đầu, seat/box, mask, Visible và scope; chưa thấy lỗi bổ sung trong phạm vi này: **0/8 ảnh**.
+3. Chọn có chủ đích ba frame không thuộc đoạn cờ: **cab_1001/20, cab_1002/300, cab_1008/280**. Đối chiếu nhãn/điểm với quy tắc cấu trúc: **0/3 frame** có mâu thuẫn mới; chưa gọi đây là kiểm thị giác video.
+4. Không gộp ảnh/frame thành một ước lượng thống kê vì khác đơn vị và cách chọn. Mẫu không phát hiện lỗi không chứng minh lô không còn lỗi.
+
+Bằng chứng/phạm vi: [`ket-qua/README.md`](../../ket-qua/README.md), [`issue_list.csv`](../../ket-qua/issue_list.csv).
+
+## 3. Rủi ro đã biết
+
+- **I-009/I-013/I-024 chưa chốt video:** EAR một mắt thấp ở clip kính, hai mắt thấp nhưng nhãn open, MAR cao nhưng mouth không yawn. Hình học không tự quyết định sửa nhãn hay landmark.
+- Chưa có kiểm độc lập bởi người thứ hai. Người nộp cần xem lại ảnh/video và chịu trách nhiệm về hồ sơ nộp.
+- Checker có thể bỏ lọt box lỏng, thiếu hẳn person hoặc mask đè lên phần tay ngoài cổ tay 10/11.
+- EAR thiếu điểm/baseline không kiểm được; baseline riêng từng clip/mắt, không ngưỡng 0,2 chung.
+- MAR nâng cao dùng `max(0.5, 4 × median MAR mouth=closed)`, đoạn ≥10 frame; đây là heuristic, không phải ngưỡng guideline bắt buộc. Nói/há miệng có thể báo nhầm.
+- Nhảy điểm dùng trung vị dịch chuyển ID giống nhau, bỏ so khi ID trùng, đổi tập điểm, ngoài hộp hoặc đảo L/R; có thể bỏ lọt chuyển động sai đi kèm lỗi cấu trúc.
+- Thiếu mask có thể là hệ quả sai seat/belt; không sửa hàng loạt bằng cách vẽ thêm dây.
+- Nhận diện danh tính theo mẫu chữ/tọa độ/biển số, không bao phủ mọi kiểu tên.
+- Raster dùng hợp polygon, tra pixel bằng floor; sai số sát biên có thể ảnh hưởng. Dùng diện tích pixel thật thay `area` metadata.
+- Bảng phiếu lab không chứng thực chữ ký/hiệu lực pháp lý người thật. Việc xử lý là kế hoạch trên dữ liệu mô phỏng.
+
+## 4. Quyết định lô: HOLD
+
+**HOLD — chưa Release CAB-B01 hiện trạng.** Có lỗi cần rework và vấn đề đồng ý/danh tính chặn xuất. Input chuẩn giữ nguyên; các việc sau là kế hoạch cho bản xử lý riêng sau review.
+
+| Ưu tiên | Căn cứ | Điều kiện trước khi gửi khách |
+| --- | --- | --- |
+| P0 | I-028/I-029/I-034/I-036/I-045: C021 đã rút | Giữ clip/nhãn liên quan khỏi gói xuất, xử lý rút đồng ý và ghi log |
+| P0 | I-027/I-043 thiếu phiếu; I-031/I-033/I-038/I-041 tick bởi nhân viên; I-032 sai người; các cờ C026 thiếu tick | Hoàn thiện phiếu tự nguyện đúng người; chưa hợp lệ tiếp tục giữ |
+| P0 | I-025/I-030/I-040/I-044/I-053: tên/GPS/biển số | Gỡ/giả danh hóa metadata và cập nhật tham chiếu |
+| P1 | I-026, I-050–I-052 | Tách người giữa train/test, đưa synth khỏi test, đánh giá lại sau sửa |
+| P1 | I-055/I-059/I-061–I-068/I-070/I-074/I-076 | Chỉnh thuộc tính/mask/pose đúng nguyên nhân, kiểm lại OMS cao |
+| P1 | I-002–I-023 và ba ca mở | Sửa event/landmark/nhãn, chốt video, chạy lại QC |
+| P2 | I-047–I-049 | Thu thêm 15 clip real cho 3 ô thiếu với đồng ý hợp lệ |
+
+Người rà/chốt: **Do Huy Kien**. Đánh giá lại sau khi khép P0, sửa P1, xử lý yêu cầu độ phủ; chạy checker trên bản xử lý, xác nhận OMS cao mới và kiểm mẫu ngoài cờ. Chưa khẳng định đã sửa input.
+
+Trạng thái nộp: hồ sơ local để review; **chỉ commit, không push, chưa nộp URL hoặc Ô 5 lên LMS**.
