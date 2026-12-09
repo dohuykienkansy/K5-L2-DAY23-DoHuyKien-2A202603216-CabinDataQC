@@ -132,4 +132,4 @@ Không tự nhận +10: Coach quyết định theo chất lượng quy tắc, b�
 
 Người rà/chốt: **Do Huy Kien**. Đánh giá lại sau khi khép P0, sửa P1, xử lý yêu cầu độ phủ; chạy checker trên bản xử lý, xác nhận OMS cao mới và kiểm mẫu ngoài cờ. Chưa khẳng định đã sửa input.
 
-Trạng thái nộp: hồ sơ local để review; **chỉ commit, không push, chưa nộp URL hoặc Ô 5 lên LMS**.
+Hình thức nộp cập nhật: theo hướng dẫn mới của Coach do người học xác nhận, Ô 5 ở `local/tu_cham_2A202603216.csv` được nộp cùng hồ sơ trên fork GitHub vì LMS không có mục tải file. Người học nộp URL fork trên LMS.
