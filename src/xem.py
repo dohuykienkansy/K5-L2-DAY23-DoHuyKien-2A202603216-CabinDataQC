@@ -1,8 +1,8 @@
 """xem.py — mở "ảnh" để người kiểm xác nhận cờ (máy gắn cờ, người nhìn ảnh mới quyết).
 
-  python src/xem.py oms  lo/CAB-B01 21            -> xem_oms_21.png  (ảnh + box, mặt nạ dây, pose)
-  python src/xem.py dms  lo/CAB-B01 cab_1003 160  -> xem_cab_1003_f160.png (frame + 50 điểm + nhãn frame)
-  python src/xem.py ear  lo/CAB-B01 cab_1003      -> xem_cab_1003_ear.png (EAR/MAR theo thời gian + nhãn + sự kiện)
+  python src/xem.py oms  lo/CAB-B01 21            -> tam/xem/xem_oms_21.png  (ảnh + box, mặt nạ dây, pose)
+  python src/xem.py dms  lo/CAB-B01 cab_1003 160  -> tam/xem/xem_cab_1003_f160.png (frame + 50 điểm + nhãn frame)
+  python src/xem.py ear  lo/CAB-B01 cab_1003      -> tam/xem/xem_cab_1003_ear.png (EAR/MAR theo thời gian + nhãn + sự kiện)
 
 Cần: pillow; đọc frame video dùng opencv-python (nếu có) hoặc ffmpeg; biểu đồ dùng matplotlib.
 Mẹo: lưu ảnh cắt (crop) vùng lỗi vào thư mục issue/ để đính kèm danh sách issue.
@@ -10,8 +10,15 @@ Mẹo: lưu ảnh cắt (crop) vùng lỗi vào thư mục issue/ để đính k
 import argparse, csv, json, os, subprocess
 from io import BytesIO
 from collections import defaultdict
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from cabin_chuan import ear_mat, mar, SKELETON
+
+THU_MUC_XEM = Path(__file__).resolve().parents[1] / "tam" / "xem"
+
+def duong_dan_anh(ten):
+    THU_MUC_XEM.mkdir(parents=True, exist_ok=True)
+    return THU_MUC_XEM / ten
 
 def font(sz):
     for p in ("DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "arial.ttf"):
@@ -58,7 +65,7 @@ def xem_oms(lo, img_id):
             dr.text((x + 6, y - 8), str(p), fill=col, font=font(14))
         if pts and pts[0]["scope"]: dr.text((10, 40), f"#{pid}: {pts[0]['scope']}", fill=(255, 255, 0), font=f)
     dr.text((10, im.size[1] - 26), "pose: xanh = L (số lẻ, trái ảnh)   đỏ = R (số chẵn)   vòng rỗng = Occluded", fill=(255, 255, 255), font=f)
-    out = f"xem_oms_{img_id}.png"; im.save(out); print("->", out)
+    out = duong_dan_anh(f"xem_oms_{img_id}.png"); im.save(out); print("->", out)
 
 def doc_frame(video, frame):
     if frame < 0:
@@ -105,7 +112,7 @@ def xem_dms(lo, clip, frame):
         dr.text((x + 4, y - 12), str(p), fill=col, font=font(12))
     dr.text((10, 44), f"eye={fr['eye']} mouth={fr['mouth']} head={fr['head']} gaze={fr['gaze']}", fill=(255, 255, 0), font=f)
     dr.text((10, im.size[1] - 30), "xanh = ...trai (trái ẢNH)   đỏ = ...phai   vàng = mũi, môi   vòng rỗng = Occluded", fill=(255, 255, 255), font=f)
-    out = f"xem_{clip}_f{frame}.png"; im.save(out); print("->", out)
+    out = duong_dan_anh(f"xem_{clip}_f{frame}.png"); im.save(out); print("->", out)
 
 def xem_ear(lo, clip):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -132,7 +139,7 @@ def xem_ear(lo, clip):
             for a in ax[:2]: a.axvspan(s, e, color="orange", alpha=0.15)
             ax[0].text(s, ax[0].get_ylim()[1] * 0.95, f"{r['event']} (dòng {r['row']})", fontsize=8)
     ax[2].set_xlabel("frame (30 fps)"); fig.suptitle(clip); fig.tight_layout()
-    out = f"xem_{clip}_ear.png"; fig.savefig(out, dpi=110); print("->", out)
+    out = duong_dan_anh(f"xem_{clip}_ear.png"); fig.savefig(out, dpi=110); print("->", out)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Xuất ảnh và biểu đồ kiểm cờ Cabin QC.")

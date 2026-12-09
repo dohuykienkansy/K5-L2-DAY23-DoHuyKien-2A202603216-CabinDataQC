@@ -237,7 +237,7 @@ New-Item -ItemType Directory -Force ket-qua/issue | Out-Null
 & $py src/xem.py oms luyen/CAB-L01 9
 ```
 
-Ba lệnh xem xuất PNG tại thư mục đang chạy. Mở PNG bằng trình xem ảnh; lệnh không nhất thiết tự bật cửa sổ.
+Ba lệnh xem xuất PNG trong `tam/xem/`; thư mục được tạo tự động. Mở PNG bằng trình xem ảnh; lệnh không nhất thiết tự bật cửa sổ.
 
 Khi lập guide, bản starter thực tế chạy được và cho:
 
@@ -778,12 +778,12 @@ Lấy image ID từ cờ thực tế rồi xuất overlay, ví dụ cú pháp:
 & $py src/xem.py oms lo/CAB-B01 21
 ```
 
-Lệnh sinh `xem_oms_21.png`. Đối chiếu ảnh gốc và overlay để thấy vị trí ghế, box, mask và pose. Nếu cần, xem cả JSON/CSV để đọc đúng thuộc tính hoặc point ID.
+Lệnh sinh `tam/xem/xem_oms_21.png`. Đối chiếu ảnh gốc và overlay để thấy vị trí ghế, box, mask và pose. Nếu cần, xem cả JSON/CSV để đọc đúng thuộc tính hoặc point ID.
 
 Nếu dùng ảnh này làm bằng chứng cho issue đã đánh mã, ví dụ `I-001`, sao chép vào:
 
 ```powershell
-Copy-Item xem_oms_21.png ket-qua/issue/I-001.png
+Copy-Item tam/xem/xem_oms_21.png ket-qua/issue/I-001.png
 ```
 
 Chỉ dùng ID 21/I-001 khi thực tế bạn đang xác nhận cờ tương ứng. Có thể cắt vùng lỗi bằng trình xem/chỉnh ảnh nhưng giữ đủ ngữ cảnh và tọa độ để đối chiếu. Không cần sửa ảnh nguồn.
@@ -1207,7 +1207,7 @@ Repo không cho ngày học, ca học và giờ LMS cụ thể của bạn nên 
 | `ModuleNotFoundError` | Chạy nhầm Python hoặc thiếu dependency | Dùng `& $py ...`; cài requirements bằng chính `$py` |
 | PowerShell chặn Activate.ps1 | Execution policy | Dùng trực tiếp `.venv\Scripts\python.exe` như guide |
 | Không xuất được frame | Thiếu OpenCV/FFmpeg, sai clip/frame hoặc video không đọc được | Kiểm dependency, PATH, file và frame thực có |
-| PNG được tạo nhưng không thấy cửa sổ | Viewer chỉ lưu file | Mở PNG trong thư mục đang chạy |
+| PNG được tạo nhưng không thấy cửa sổ | Viewer chỉ lưu file | Mở PNG trong `tam/xem/` |
 | Tạo report báo không có thư mục | Checker không tự tạo parent của `--out` | Tạo `ket-qua/` hoặc `tam/` trước |
 | Synthetic vẫn bị thiếu phiếu | Giữ checker cơ bản hoặc so source với `synthetic` | Bỏ lời gọi cũ; dùng giá trị CSV `synth`/chỉ kiểm real |
 | Đã viết rule nhưng grader không nhận | Sai mã, đối tượng, cột hồ sơ hoặc cú pháp annotation | So `docs/ma-quy-tac.md` và `cham_report.py` |
@@ -1222,7 +1222,7 @@ Repo không cho ngày học, ca học và giờ LMS cụ thể của bạn nên 
 | Tỷ lệ mask sai | Dùng IoU hoặc bbox area | Giao mask chia diện tích mask nhỏ hơn |
 | Cờ ghế trái/phải sai | Dùng sơ đồ camera Day22 | Đọc `so_do_ghe.json` của lô; S1/S3 ở phải ảnh |
 | Có 20 issue nhưng vẫn thiếu yêu cầu | Bỏ sót OMS cao, lặp cờ, hoặc còn ca chưa xác nhận | Đối chiếu tập cờ với report cuối |
-| Ảnh không lên Git | Ảnh viewer ở gốc bị ignore | Đưa bản bằng chứng vào `ket-qua/issue/` |
+| Ảnh không lên Git | Ảnh viewer trong `tam/xem/` bị ignore | Đưa bản bằng chứng vào `ket-qua/issue/` |
 | Report/Ô 4 lệch sau sửa code | Chưa tái tạo và đồng bộ hồ sơ | Chạy lại report, xác nhận cờ mới, cập nhật mọi số liệu |
 | CSV bị lỗi số cột | Ghi dấu phẩy trong nội dung mà không quote | Dùng csv writer hoặc trình sửa CSV giữ chuẩn UTF-8 |
 | Report thay đổi giữa các lần chạy | Thứ tự set hoặc chi tiết không ổn định | Sắp xếp trước khi ghi, bỏ timestamp ngẫu nhiên khỏi nội dung cờ |

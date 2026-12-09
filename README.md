@@ -74,7 +74,7 @@ python src/xem.py dms luyen/CAB-L01 cab_9002 85
 python src/xem.py oms luyen/CAB-L01 9
 ```
 
-Bản gốc trên lô luyện có 30 cờ, precision bắt buộc khoảng 27% và recall bắt buộc khoảng 31%. Ba lệnh xem tạo ảnh PNG ở thư mục đang chạy.
+Bản gốc trên lô luyện có 30 cờ, precision bắt buộc khoảng 27% và recall bắt buộc khoảng 31%. Ba lệnh xem tạo ảnh PNG trong `tam/xem/` (thư mục được tạo tự động).
 
 
 ## Trong lớp — 60 phút
